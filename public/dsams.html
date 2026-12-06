@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Campus — School Information System</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --canvas: #ffffff;
+        --canvas-subtle: #f6f8fa;
+        --canvas-inset: #f6f8fa;
+        --border: #d1d9e0;
+        --border-muted: #eaeef2;
+        --fg: #1f2328;
+        --fg-muted: #59636e;
+        --accent: #0969da;
+        --accent-subtle: #ddf4ff;
+        --success: #1a7f37;
+        --success-subtle: #dafbe1;
+        --attention: #9a6700;
+        --attention-subtle: #fff8c5;
+        --shadow: 0 1px 0 rgb(31 35 40 / 4%);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        color: var(--fg);
+        background: var(--canvas);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: var(--canvas); }
+      button, input { font: inherit; }
+      button { color: inherit; }
+      .topbar { min-height: 64px; display: flex; align-items: center; gap: 16px; padding: 12px 24px; color: #f0f6fc; background: #0d1117; }
+      .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #59636e; border-radius: 50%; color: white; font-weight: 700; }
+      .brand { display: flex; align-items: center; gap: 10px; color: white; font-size: 16px; font-weight: 650; white-space: nowrap; }
+      .search { width: min(440px, 42vw); position: relative; margin-left: 12px; }
+      .search input { width: 100%; height: 34px; padding: 6px 12px 6px 34px; color: #f0f6fc; border: 1px solid #3d444d; border-radius: 6px; outline: none; background: #151b23; }
+      .search input:focus { border-color: #4493f8; box-shadow: 0 0 0 3px rgb(9 105 218 / 35%); }
+      .search span { position: absolute; left: 11px; top: 8px; color: #8c959f; }
+      .top-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+      .icon-button { min-width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid #3d444d; border-radius: 6px; color: #f0f6fc; background: transparent; cursor: pointer; }
+      .avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #8250df; font-weight: 700; }
+      .layout { max-width: 1440px; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 30px; margin: 0 auto; padding: 28px 32px 48px; }
+      aside { padding-right: 22px; border-right: 1px solid var(--border-muted); }
+      .profile { display: flex; align-items: center; gap: 12px; margin: 2px 0 24px; }
+      .profile .avatar { width: 42px; height: 42px; font-size: 16px; }
+      .profile strong, .profile small { display: block; }
+      .profile small { margin-top: 3px; color: var(--fg-muted); }
+      .side-label { margin: 22px 0 8px; color: var(--fg-muted); font-size: 12px; font-weight: 600; }
+      .nav { display: grid; gap: 3px; }
+      .nav button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; border: 0; border-radius: 6px; color: var(--fg); background: transparent; cursor: pointer; }
+      .nav button:hover { background: var(--canvas-subtle); }
+      .nav button.active { font-weight: 600; background: var(--canvas-subtle); }
+      .nav button.active::before { width: 3px; height: 24px; position: absolute; margin-left: -10px; border-radius: 3px; background: #fd8c73; content: ""; }
+      .nav .count { margin-left: auto; padding: 1px 7px; border: 1px solid var(--border); border-radius: 12px; color: var(--fg-muted); font-size: 12px; }
+      .side-card { margin-top: 24px; padding: 14px; border: 1px solid var(--border); border-radius: 6px; color: var(--fg-muted); font-size: 12px; line-height: 1.5; }
+      .side-card strong { display: block; margin-bottom: 5px; color: var(--fg); font-size: 13px; }
+      main { min-width: 0; }
+      .page-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin: 2px 0 22px; }
+      .eyebrow { margin-bottom: 5px; color: var(--fg-muted); font-size: 12px; }
+      h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.5px; }
+      .heading-actions { display: flex; gap: 8px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 32px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: linear-gradient(#fff, #f6f8fa); box-shadow: var(--shadow); cursor: pointer; font-size: 13px; font-weight: 500; white-space: nowrap; }
+      .button:hover { background: #f3f4f6; }
+      .button.primary { color: white; border-color: #1f883d; background: #1f883d; font-weight: 600; }
+      .button.primary:hover { background: #1a7f37; }
+      .welcome { margin-bottom: 20px; padding: 19px 21px; border: 1px solid var(--border); border-radius: 8px; background: linear-gradient(110deg, #f6f8fa 0%, #fff 75%); }
+      .welcome h2 { margin: 0 0 5px; font-size: 18px; font-weight: 600; }
+      .welcome p { margin: 0; color: var(--fg-muted); line-height: 1.5; }
+      .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+      .stat { min-height: 94px; padding: 14px 15px; border: 1px solid var(--border); border-radius: 6px; }
+      .stat-label { color: var(--fg-muted); font-size: 12px; }
+      .stat-value { display: flex; align-items: baseline; gap: 7px; margin-top: 7px; font-size: 25px; font-weight: 600; letter-spacing: -.5px; }
+      .stat-note { color: var(--success); font-size: 11px; font-weight: 500; letter-spacing: 0; }
+      .content-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .8fr); gap: 18px; align-items: start; }
+      .panel { overflow: hidden; border: 1px solid var(--border); border-radius: 6px; }
+      .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--canvas-subtle); }
+      .panel-heading h2 { margin: 0; font-size: 14px; font-weight: 600; }
+      .text-link { padding: 0; border: 0; color: var(--accent); background: transparent; cursor: pointer; font-size: 12px; }
+      .notice { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 15px 16px; border-bottom: 1px solid var(--border-muted); }
+      .notice:last-child { border-bottom: 0; }
+      .notice-icon { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: var(--accent); background: var(--accent-subtle); font-size: 12px; font-weight: 700; }
+      .notice h3 { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
+      .notice p { margin: 0; color: var(--fg-muted); font-size: 12px; line-height: 1.5; }
+      .meta { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--fg-muted); font-size: 11px; }
+      .tag { padding: 2px 7px; border: 1px solid var(--border); border-radius: 12px; color: var(--fg-muted); font-size: 10px; }
+      .tag.urgent { border-color: #ff818266; color: #cf222e; background: #ffebe9; }
+      .tag.academic { border-color: #54aeff66; color: #0969da; background: #ddf4ff; }
+      .event { display: grid; grid-template-columns: 43px 1fr; gap: 11px; padding: 14px 16px; border-bottom: 1px solid var(--border-muted); }
+      .event:last-child { border-bottom: 0; }
+      .datebox { padding: 5px 2px; text-align: center; border: 1px solid var(--border); border-radius: 6px; background: var(--canvas-subtle); }
+      .datebox b, .datebox small { display: block; }
+      .datebox b { font-size: 16px; }
+      .datebox small { color: var(--fg-muted); font-size: 9px; font-weight: 600; }
+      .event h3 { margin: 2px 0 5px; font-size: 12px; font-weight: 600; }
+      .event p { margin: 0; color: var(--fg-muted); font-size: 11px; line-height: 1.4; }
+      .quick-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+      .quick-link { padding: 11px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--fg); text-decoration: none; font-size: 12px; }
+      .quick-link:hover { border-color: #0969da; color: var(--accent); }
+      .quick-link span { display: block; margin-bottom: 4px; font-size: 16px; }
+      .empty { display: none; padding: 24px 16px; color: var(--fg-muted); text-align: center; font-size: 13px; }
+      .toast { position: fixed; right: 20px; bottom: 20px; z-index: 3; max-width: calc(100vw - 40px); padding: 12px 16px; border: 1px solid #1f883d; border-radius: 6px; color: #fff; background: #1a7f37; box-shadow: 0 8px 24px rgb(31 35 40 / 18%); opacity: 0; transform: translateY(8px); transition: opacity .18s, transform .18s; pointer-events: none; }
+      .toast.show { opacity: 1; transform: translateY(0); }
+      footer { padding: 22px 0 0; color: var(--fg-muted); text-align: center; font-size: 11px; }
+      @media (max-width: 940px) { .layout { grid-template-columns: 205px minmax(0, 1fr); gap: 22px; padding: 22px 20px 36px; } .stats { grid-template-columns: repeat(2, 1fr); } .content-grid { grid-template-columns: 1fr; } }
+      @media (max-width: 640px) { .topbar { min-height: 58px; gap: 10px; padding: 10px 14px; } .brand { font-size: 14px; } .search { flex: 1; width: auto; margin-left: 0; } .search input { font-size: 12px; } .top-actions { gap: 6px; } .top-actions .icon-button:first-child { display: none; } .layout { display: block; padding: 17px 14px 30px; } aside { padding: 0; border: 0; } .profile { margin: 0 0 13px; } .profile .avatar { width: 34px; height: 34px; } .nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border-muted); } .nav button { justify-content: center; gap: 5px; padding: 8px 4px; font-size: 11px; } .nav button.active::before, .side-label, .side-card, .nav .count { display: none; } main { margin-top: 21px; } .page-heading { align-items: center; } .heading-actions .button:not(.primary) { display: none; } .welcome { padding: 15px; } .stats { gap: 8px; } .stat { min-height: 82px; padding: 11px; } .stat-value { font-size: 22px; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="brand">Campus <span aria-hidden="true">▾</span></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search students, classes, notices…" aria-label="Search dashboard" /></label>
+      <div class="top-actions">
+        <button class="icon-button" id="helpButton" aria-label="Help">?</button>
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">♧</button>
+        <div class="avatar" aria-label="Student account">JD</div>
+      </div>
+    </header>
+    <div class="layout">
+      <aside aria-label="Main navigation">
+        <div class="profile"><div class="avatar" aria-hidden="true">JD</div><div><strong>Jordan Davis</strong><small>Student · Class of 2027</small></div></div>
+        <div class="side-label">MENU</div>
+        <nav class="nav">
+          <button class="active" data-section="Overview" aria-current="page"><span>▦</span> Overview</button>
+          <button data-section="My classes"><span>▤</span> My classes <span class="count">6</span></button>
+          <button data-section="Assignments"><span>◷</span> Assignments <span class="count">3</span></button>
+          <button data-section="Attendance"><span>◉</span> Attendance</button>
+          <button data-section="Grades"><span>▥</span> Grades</button>
+          <button data-section="Schedule"><span>▦</span> Schedule</button>
+        </nav>
+        <div class="side-label">YOUR SCHOOL</div>
+        <nav class="nav">
+          <button data-section="Directory"><span>♙</span> Directory</button>
+          <button data-section="Resources"><span>▣</span> Resources</button>
+        </nav>
+        <div class="side-card"><strong>Need a hand?</strong>Visit the student support center for help with your account, classes, or campus services.</div>
+      </aside>
+      <main>
+        <div class="page-heading">
+          <div><div class="eyebrow">Student portal / Overview</div><h1>Dashboard</h1></div>
+          <div class="heading-actions"><button class="button" id="calendarButton">▦ &nbsp; Calendar</button><button class="button primary" id="scheduleButton">＋ &nbsp; View schedule</button></div>
+        </div>
+        <section class="welcome" aria-label="Welcome">
+          <h2>Good morning, Jordan 👋</h2>
+          <p>Here’s what’s happening at Northstar High School. You have <strong>3 assignments</strong> due this week.</p>
+        </section>
+        <section class="stats" aria-label="Academic summary">
+          <article class="stat"><div class="stat-label">Current GPA</div><div class="stat-value">3.82 <span class="stat-note">↑ 0.12</span></div></article>
+          <article class="stat"><div class="stat-label">Attendance</div><div class="stat-value">96.4%</div></article>
+          <article class="stat"><div class="stat-label">Classes</div><div class="stat-value">6</div></article>
+          <article class="stat"><div class="stat-label">Due this week</div><div class="stat-value">3 <span class="stat-note" style="color:var(--attention)">items</span></div></article>
+        </section>
+        <div class="content-grid">
+          <section class="panel" aria-labelledby="noticesTitle">
+            <div class="panel-heading"><h2 id="noticesTitle">School notices</h2><button class="text-link" id="allNotices">View all →</button></div>
+            <div id="notices">
+              <article class="notice" data-search="semester exams schedule december academic"><div class="notice-icon">i</div><div><h3>Fall semester exam schedule published</h3><p>Review the updated exam timetable and make sure you know your room assignments.</p><div class="meta"><span>Academic office</span><span>·</span><span>2 hours ago</span><span class="tag academic">Academic</span></div></div></article>
+              <article class="notice" data-search="library hours extended finals study campus"><div class="notice-icon">↗</div><div><h3>Library hours extended during finals</h3><p>The library will stay open until 10 PM starting Monday through the end of exams.</p><div class="meta"><span>School library</span><span>·</span><span>Yesterday</span><span class="tag">Campus</span></div></div></article>
+              <article class="notice" data-search="yearbook senior portraits deadline friday"><div class="notice-icon">!</div><div><h3>Yearbook portraits — final reminder</h3><p>Senior portrait submissions are due by Friday, December 12.</p><div class="meta"><span>Student life</span><span>·</span><span>Dec 3</span><span class="tag urgent">Deadline</span></div></div></article>
+            </div>
+            <div class="empty" id="emptyNotices">No notices match your search.</div>
+          </section>
+          <div>
+            <section class="panel" aria-labelledby="eventsTitle">
+              <div class="panel-heading"><h2 id="eventsTitle">Upcoming events</h2><button class="text-link" id="eventsButton">Calendar →</button></div>
+              <article class="event"><div class="datebox"><b>08</b><small>DEC</small></div><div><h3>Student council meeting</h3><p>Room 204 · 3:15 PM</p></div></article>
+              <article class="event"><div class="datebox"><b>10</b><small>DEC</small></div><div><h3>Winter concert</h3><p>Performing arts hall · 6:00 PM</p></div></article>
+              <article class="event"><div class="datebox"><b>15</b><small>DEC</small></div><div><h3>Final exams begin</h3><p>Check your class schedule</p></div></article>
+            </section>
+            <div class="quick-links" aria-label="Quick links">
+              <a class="quick-link" href="#grades" data-link="Grades"><span>▥</span>Grade report</a>
+              <a class="quick-link" href="#attendance" data-link="Attendance"><span>◉</span>Attendance</a>
+              <a class="quick-link" href="#directory" data-link="Directory"><span>♙</span>Staff directory</a>
+              <a class="quick-link" href="#resources" data-link="Resources"><span>▣</span>Student resources</a>
+            </div>
+          </div>
+        </div>
+        <footer>© 2026 Northstar High School · Student Information System</footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      const toast = document.querySelector("#toast");
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+      document.querySelectorAll(".nav button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelector(".nav button.active")?.classList.remove("active");
+          button.classList.add("active");
+          document.querySelectorAll(".nav button").forEach((item) => item.removeAttribute("aria-current"));
+          button.setAttribute("aria-current", "page");
+          const section = button.dataset.section;
+          if (section !== "Overview") showToast(`${section} section selected`);
+          else showToast("You’re viewing your overview");
+        });
+      });
+      document.querySelectorAll("[data-link]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          showToast(`${link.dataset.link} selected`);
+        });
+      });
+      document.querySelector("#search").addEventListener("input", (event) => {
+        const query = event.target.value.trim().toLowerCase();
+        const notices = [...document.querySelectorAll(".notice")];
+        let visible = 0;
+        notices.forEach((notice) => {
+          const match = !query || notice.dataset.search.includes(query) || notice.textContent.toLowerCase().includes(query);
+          notice.hidden = !match;
+          if (match) visible += 1;
+        });
+        document.querySelector("#emptyNotices").style.display = visible ? "none" : "block";
+      });
+      ["#calendarButton", "#eventsButton"].forEach((selector) => document.querySelector(selector).addEventListener("click", () => showToast("Your school calendar is up to date")));
+      document.querySelector("#scheduleButton").addEventListener("click", () => showToast("Opening your class schedule…"));
+      document.querySelector("#allNotices").addEventListener("click", () => showToast("You’re viewing the latest school notices"));
+      document.querySelector("#notificationButton").addEventListener("click", () => showToast("You’re all caught up — no new notifications"));
+      document.querySelector("#helpButton").addEventListener("click", () => showToast("Contact student support for help with your account"));
+    </script>
+  </body>
+</html>
