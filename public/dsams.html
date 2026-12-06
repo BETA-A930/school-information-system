@@ -1,37 +1,170 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0d1117" />
-    <title>Campus — School Information System</title>
-    <style>
-      :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f2328;background:#fff;font-size:14px;--muted:#59636e;--border:#d1d9e0;--subtle:#f6f8fa;--blue:#0969da}*{box-sizing:border-box}body{margin:0;min-width:320px}.topbar{height:62px;display:flex;align-items:center;gap:14px;padding:0 24px;color:#f0f6fc;background:#0d1117}.brand{font-size:16px;font-weight:650}.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid #59636e;border-radius:50%;font-weight:700}.search{width:min(440px,42vw);margin-left:10px}.search input{width:100%;height:34px;padding:6px 12px;color:#fff;border:1px solid #3d444d;border-radius:6px;background:#151b23}.account{margin-left:auto;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#8250df;font-weight:700}.layout{max-width:1300px;display:grid;grid-template-columns:230px 1fr;gap:28px;margin:auto;padding:28px 30px}aside{padding-right:20px;border-right:1px solid #eaeef2}.profile{margin-bottom:20px}.profile small{display:block;margin-top:4px;color:var(--muted)}nav{display:grid;gap:4px}nav button{padding:9px 10px;text-align:left;border:0;border-radius:6px;background:white;cursor:pointer}nav button:hover,nav button.active{background:var(--subtle)}nav button.active{font-weight:600}.side-label{margin:22px 0 8px;color:var(--muted);font-size:12px;font-weight:600}main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}h1{margin:0;font-size:30px;font-weight:600}.eyebrow{margin-bottom:5px;color:var(--muted);font-size:12px}.button{padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:linear-gradient(#fff,#f6f8fa);cursor:pointer}.primary{color:white;border-color:#1f883d;background:#1f883d}.welcome,.stat,.panel{border:1px solid var(--border);border-radius:7px}.welcome{margin-bottom:18px;padding:18px;background:linear-gradient(110deg,#f6f8fa,#fff)}.welcome h2{margin:0 0 5px;font-size:18px}.welcome p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}.stat{padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;margin-top:8px;font-size:24px}.columns{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.panel{overflow:hidden;margin-bottom:14px}.panel h2{margin:0;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--subtle);font-size:14px}.item{padding:14px 16px;border-bottom:1px solid #eaeef2}.item:last-child{border:0}.item strong{display:block;margin-bottom:5px}.item p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;margin-top:8px;padding:2px 7px;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:10px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.quick button{padding:10px;text-align:left;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer}.quick button:hover{border-color:var(--blue);color:var(--blue)}footer{padding:18px;color:var(--muted);text-align:center;font-size:11px}
-      .assistant-launch{position:fixed;right:22px;bottom:22px;z-index:5;width:54px;height:54px;border:0;border-radius:50%;color:#fff;background:#0969da;box-shadow:0 4px 16px #0003;font-size:22px;cursor:pointer}.assistant-launch:hover{background:#0550ae}.assistant{position:fixed;right:22px;bottom:88px;z-index:5;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fff;box-shadow:0 12px 40px #1f232833}.assistant.open{display:flex}.assistant-head{display:flex;align-items:center;gap:10px;padding:14px;color:#fff;background:#0d1117}.assistant-head strong{display:block}.assistant-head small{color:#bdc4cc}.assistant-head button{margin-left:auto;border:0;color:#fff;background:transparent;font-size:22px;cursor:pointer}.assistant-symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#0969da}.chat{flex:1;overflow:auto;padding:14px;background:#f6f8fa}.message{max-width:88%;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{margin-left:auto;color:#fff;border-color:#0969da;background:#0969da}.message a{color:var(--blue)}.suggestions{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 4px}.suggestions button{padding:6px 9px;border:1px solid var(--border);border-radius:16px;color:#0969da;background:#fff;font-size:11px;cursor:pointer}.chat-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--border)}.chat-form input{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:6px}.chat-form button{padding:0 13px;border:0;border-radius:6px;color:#fff;background:#1f883d;cursor:pointer}.privacy{padding:0 12px 10px;color:var(--muted);font-size:10px}.typing{color:var(--muted);font-style:italic}
-      @media(max-width:850px){.layout{grid-template-columns:190px 1fr;padding:20px 14px;gap:16px}.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.topbar{padding:0 12px;gap:8px}.search{flex:1;width:auto;margin:0}.layout{display:block;padding:16px 12px}aside{padding:0;border:0}.profile{display:none}nav{grid-template-columns:repeat(4,1fr);padding-bottom:10px;border-bottom:1px solid #eaeef2}nav button{padding:8px 3px;text-align:center;font-size:11px}.side-label{display:none}main{margin-top:20px}.heading{align-items:flex-start}h1{font-size:25px}.stats{gap:7px}.stat{padding:11px}.assistant-launch{right:14px;bottom:14px}.assistant{right:14px;bottom:78px}}
-    </style>
-  </head>
-  <body>
-    <header class="topbar"><div class="mark">C</div><div class="brand">Campus</div><label class="search"><input id="noticeSearch" type="search" placeholder="Search school notices…" aria-label="Search notices"></label><div class="account" aria-label="Student account">JD</div></header>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d1117" />
+  <title>Campus · School Information System</title>
+  <style>
+    :root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2328;background:#fff;--border:#d1d9e0;--muted:#59636e;--subtle:#f6f8fa;--blue:#0969da;--green:#1a7f37}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}.topbar{height:64px;display:flex;align-items:center;gap:16px;padding:12px 24px;color:#f0f6fc;background:#0d1117}.logo{width:34px;height:34px;display:grid;place-items:center;border:1px solid #59636e;border-radius:50%;font-weight:700}.brand{font-weight:650}.search{width:min(420px,38vw)}.search input{width:100%;height:34px;padding:6px 12px;color:#fff;border:1px solid #3d444d;border-radius:6px;background:#151b23}.top-actions{margin-left:auto}.avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#8250df;font-weight:700}.layout{max-width:1380px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;margin:auto;padding:28px 32px}aside{padding-right:22px;border-right:1px solid #eaeef2}.profile{margin-bottom:24px}.profile small{display:block;margin-top:4px;color:var(--muted)}.label{margin:22px 0 8px;color:var(--muted);font-size:12px;font-weight:600}.nav{display:grid;gap:3px}.nav button{display:flex;align-items:center;gap:10px;padding:8px 10px;text-align:left;border:0;border-radius:6px;background:transparent;cursor:pointer}.nav button:hover,.nav button.active{background:var(--subtle)}.nav button.active{font-weight:600}.heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}.eyebrow{margin-bottom:5px;color:var(--muted);font-size:12px}h1{margin:0;font-size:32px}.button{min-height:32px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;background:#f6f8fa;cursor:pointer}.button.primary{color:#fff;border-color:var(--green);background:var(--green)}.welcome{margin-bottom:20px;padding:18px;border:1px solid var(--border);border-radius:8px;background:linear-gradient(110deg,#f6f8fa,#fff)}.welcome h2{margin:0 0 5px;font-size:18px}.welcome p{margin:0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}.stat,.panel{border:1px solid var(--border);border-radius:6px}.stat{padding:14px}.stat small{color:var(--muted)}.stat strong{display:block;margin-top:8px;font-size:24px}.columns{display:grid;grid-template-columns:1.5fr .8fr;gap:18px}.panel{overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--subtle)}.panel-head h2{margin:0;font-size:14px}.item{padding:14px 16px;border-bottom:1px solid #eaeef2}.item:last-child{border:0}.item strong{display:block;margin-bottom:5px}.item p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.quick button{padding:11px;text-align:left;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer}.quick button:hover{border-color:var(--blue);color:var(--blue)}footer{padding:22px;color:var(--muted);text-align:center;font-size:11px}.auth{max-width:420px;margin:12vh auto;padding:28px;border:1px solid var(--border);border-radius:8px}.auth h1{font-size:26px}.auth p{color:var(--muted);line-height:1.5}.auth form{display:grid;gap:12px}.auth label{display:grid;gap:6px;font-size:12px;font-weight:600}.auth input{height:40px;padding:8px 10px;border:1px solid var(--border);border-radius:6px}.auth-actions{display:flex;gap:8px}.auth-message{min-height:20px;color:#cf222e}.hidden{display:none!important}.toast{position:fixed;right:20px;bottom:20px;z-index:10;padding:12px 16px;border-radius:6px;color:#fff;background:#1a7f37;box-shadow:0 8px 24px #0002}@media(max-width:900px){.layout{grid-template-columns:200px 1fr;gap:20px;padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:640px){.topbar{height:auto;gap:8px;padding:10px 12px}.search{flex:1;width:auto}.layout{display:block;padding:16px 12px}aside{padding:0;border:0}.profile{display:none}.nav{grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:10px;border-bottom:1px solid #eaeef2}.nav button{justify-content:center;padding:8px 3px;font-size:11px}.label{display:none}main{margin-top:20px}.heading h1{font-size:25px}.stats{gap:8px}.quick{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <section class="auth" id="authView">
+    <div class="logo" style="margin-bottom:16px;background:#0d1117;color:#fff">C</div>
+    <h1>Sign in to Campus</h1>
+    <p>Use your school account to access your student dashboard.</p>
+    <form id="authForm">
+      <label>Email<input id="email" type="email" autocomplete="email" required /></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="6" /></label>
+      <div class="auth-actions"><button class="button primary" id="signInButton" type="submit">Sign in</button><button class="button" id="signUpButton" type="button">Create account</button></div>
+      <div class="auth-message" id="authMessage" role="status"></div>
+    </form>
+  </section>
+
+  <div id="appView" class="hidden">
+    <header class="topbar"><div class="logo">C</div><div class="brand">Campus</div><label class="search"><input id="search" type="search" placeholder="Search dashboard…" /></label><div class="top-actions"><button class="button" id="signOutButton" type="button" style="color:#fff;border-color:#3d444d;background:#151b23">Sign out</button></div></header>
     <div class="layout">
-      <aside><div class="profile"><strong>Jordan Davis</strong><small>Student · Class of 2027</small></div><div class="side-label">MENU</div><nav aria-label="Main navigation">
-        <button class="active" data-section="Overview">▦ &nbsp; Overview</button><button data-section="My classes">▤ &nbsp; My classes</button><button data-section="Assignments">◷ &nbsp; Assignments</button><button data-section="Attendance">◉ &nbsp; Attendance</button><button data-section="Grades">▥ &nbsp; Grades</button><button data-section="Schedule">▦ &nbsp; Schedule</button>
-      </nav><div class="side-label">YOUR SCHOOL</div><nav aria-label="School links"><button data-section="Directory">♙ &nbsp; Directory</button><button data-section="Resources">▣ &nbsp; Resources</button></nav></aside>
-      <main><div class="heading"><div><div class="eyebrow">Student portal / Overview</div><h1>Dashboard</h1></div><button class="button primary" data-section="Schedule">View schedule</button></div>
-        <section class="welcome"><h2>Welcome to your student dashboard 👋</h2><p>Quickly find your classes, assignments, grades, attendance, and school information.</p></section>
-        <section class="stats" aria-label="Academic summary"><article class="stat"><small>Current GPA</small><strong>—</strong></article><article class="stat"><small>Attendance</small><strong>—</strong></article><article class="stat"><small>Classes</small><strong>—</strong></article><article class="stat"><small>Due this week</small><strong>—</strong></article></section>
-        <div class="columns"><section class="panel" id="school-notices"><h2>School notices</h2><div class="item notice" data-search="semester exams schedule academic office"><strong>Check your school's exam schedule</strong><p>Find exam dates and room assignments in Schedule or ask the assistant where to look.</p><span class="tag">Academic</span></div><div class="item notice" data-search="library hours finals study campus"><strong>Library information</strong><p>For current opening hours, check the Resources section or contact the school office.</p><span class="tag">Campus</span></div><div class="item notice" data-search="student support help account password"><strong>Need help with your account?</strong><p>Contact your school administrator. Never share your password in chat.</p><span class="tag">Support</span></div></section>
-          <div><section class="panel" id="upcoming-events"><h2>Get around</h2><div class="quick"><button data-section="My classes">▤ &nbsp; My classes</button><button data-section="Assignments">◷ &nbsp; Assignments</button><button data-section="Grades">▥ &nbsp; Grades</button><button data-section="Attendance">◉ &nbsp; Attendance</button><button data-section="Schedule">▦ &nbsp; Schedule</button><button data-section="Resources">▣ &nbsp; Resources</button></div></section><section class="panel"><h2>Student support</h2><div class="item"><strong>School office</strong><p>Ask your school administrator for account support, records, and official school information.</p></div></section></div></div><footer>Campus student information system</footer>
+      <aside>
+        <div class="profile"><strong id="profileName">Student</strong><small id="profileEmail"></small></div>
+        <div class="label">MENU</div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="active" data-section="Overview">▦ Overview</button><button data-section="My classes">▤ My classes</button><button data-section="Assignments">◷ Assignments</button><button data-section="Attendance">◉ Attendance</button><button data-section="Grades">▥ Grades</button><button data-section="Schedule">▦ Schedule</button>
+        </nav>
+        <div class="label">YOUR SCHOOL</div><nav class="nav"><button data-section="Directory">♙ Directory</button><button data-section="Resources">▣ Resources</button></nav>
+      </aside>
+      <main>
+        <div class="heading"><div><div class="eyebrow">Student portal / <span id="sectionName">Overview</span></div><h1 id="pageTitle">Dashboard</h1></div><button class="button primary" id="scheduleButton">View schedule</button></div>
+        <section class="welcome"><h2 id="greeting">Welcome to Campus</h2><p>Your school information, organized in one place.</p></section>
+        <section class="stats"><article class="stat"><small>Current GPA</small><strong id="gpa">—</strong></article><article class="stat"><small>Attendance</small><strong id="attendance">—</strong></article><article class="stat"><small>Classes</small><strong id="classCount">—</strong></article><article class="stat"><small>Due this week</small><strong id="dueCount">—</strong></article></section>
+        <div class="columns">
+          <section class="panel"><div class="panel-head"><h2>School notices</h2></div><div id="notices"><div class="item notice"><strong>Fall semester information</strong><p>Check the official schedule and exam updates for your classes.</p></div><div class="item notice"><strong>Student support</strong><p>Contact your school administrator for account or records help.</p></div></div></section>
+          <section class="panel"><div class="panel-head"><h2>Quick links</h2></div><div class="quick"><button data-section="My classes">▤ My classes</button><button data-section="Assignments">◷ Assignments</button><button data-section="Grades">▥ Grade report</button><button data-section="Attendance">◉ Attendance</button><button data-section="Schedule">▦ Schedule</button><button data-section="Resources">▣ Resources</button></div></section>
+        </div>
+        <footer>© 2026 Campus Student Information System</footer>
       </main>
     </div>
-    <button class="assistant-launch" id="assistantLaunch" aria-label="Open Campus assistant" aria-expanded="false">✦</button>
-    <section class="assistant" id="assistant" role="dialog" aria-modal="false" aria-labelledby="assistantTitle">
-      <header class="assistant-head"><div class="assistant-symbol">✦</div><div><strong id="assistantTitle">Campus guide</strong><small>Navigation & school information</small></div><button id="assistantClose" aria-label="Close assistant">×</button></header>
-      <div class="chat" id="chat" aria-live="polite"><div class="message">Hi! I can help you find sections in the app and answer basic questions about where to get school information. What are you looking for?</div></div>
-      <div class="suggestions"><button type="button">Where are my grades?</button><button type="button">How do I find assignments?</button><button type="button">Show attendance</button></div>
-      <form class="chat-form" id="chatForm"><input id="question" maxlength="500" autocomplete="off" placeholder="Ask a question…" aria-label="Ask Campus guide"><button type="submit">Send</button></form>
-      <div class="privacy">Guided assistant; it does not access private student records. Don't enter passwords or sensitive information.</div>
-    </section>
-    <script src="/assistant.js" defer></script>
-  </body>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script type="module">
+    const SUPABASE_URL = "https://ogypmvwnqkodgfgnprgd.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_VGLuoZoRP1qUqeKZBYLpKw_sIunFTht";
+
+    const authView = document.querySelector("#authView");
+    const appView = document.querySelector("#appView");
+    const authForm = document.querySelector("#authForm");
+    const authMessage = document.querySelector("#authMessage");
+    const toast = document.querySelector("#toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2400);
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      const headers = { "apikey": SUPABASE_PUBLISHABLE_KEY, "Content-Type": "application/json", ...options.headers };
+      const response = await fetch(`${SUPABASE_URL}/auth/v1${path}`, { ...options, headers });
+      let data = null;
+      try { data = await response.json(); } catch (_) {}
+      if (!response.ok) throw new Error(data?.msg || data?.error_description || data?.message || "Authentication request failed");
+      return data;
+    }
+
+    function setSession(data) {
+      if (data?.access_token) localStorage.setItem("campus_supabase_session", JSON.stringify(data));
+    }
+
+    async function getSession() {
+      const saved = localStorage.getItem("campus_supabase_session");
+      if (!saved) return null;
+      try {
+        const data = JSON.parse(saved);
+        if (!data?.access_token) return null;
+        const session = await supabaseRequest("/user", { headers: { Authorization: `Bearer ${data.access_token}` } });
+        return { token: data.access_token, user: session };
+      } catch (_) {
+        localStorage.removeItem("campus_supabase_session");
+        return null;
+      }
+    }
+
+    async function showApp(session) {
+      authView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      const user = session.user;
+      const email = user?.email || "";
+      const name = user?.user_metadata?.full_name || email.split("@")[0] || "Student";
+      document.querySelector("#profileName").textContent = name;
+      document.querySelector("#profileEmail").textContent = email;
+      document.querySelector("#greeting").textContent = `Welcome back, ${name}`;
+
+      try {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/dsams_app_state?select=state_key,value`, {
+          headers: { "apikey": SUPABASE_PUBLISHABLE_KEY, "Authorization": `Bearer ${session.token}` }
+        });
+        if (!response.ok) return;
+        const rows = await response.json();
+        const state = Object.fromEntries(rows.map(row => [row.state_key, row.value]));
+        if (state.gpa) document.querySelector("#gpa").textContent = state.gpa;
+        if (state.attendance) document.querySelector("#attendance").textContent = state.attendance;
+        if (state.classCount) document.querySelector("#classCount").textContent = state.classCount;
+        if (state.dueCount) document.querySelector("#dueCount").textContent = state.dueCount;
+      } catch (_) {
+        showToast("Dashboard loaded; saved student state is unavailable");
+      }
+    }
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventEvent?.();
+      event.preventDefault();
+      authMessage.textContent = "Signing in…";
+      try {
+        const data = await supabaseRequest("/token?grant_type=password", {
+          method: "POST",
+          body: JSON.stringify({ email: document.querySelector("#email").value.trim(), password: document.querySelector("#password").value })
+        });
+        setSession(data);
+        await showApp({ token: data.access_token, user: data.user });
+      } catch (error) { authMessage.textContent = error.message; }
+    });
+
+    document.querySelector("#signUpButton").addEventListener("click", async () => {
+      authMessage.textContent = "Creating account…";
+      try {
+        const data = await supabaseRequest("/signup", {
+          method: "POST",
+          body: JSON.stringify({ email: document.querySelector("#email").value.trim(), password: document.querySelector("#password").value })
+        });
+        if (data?.access_token) { setSession(data); await showApp({ token: data.access_token, user: data.user }); }
+        else authMessage.textContent = "Check your email to confirm your account, then sign in.";
+      } catch (error) { authMessage.textContent = error.message; }
+    });
+
+    document.querySelector("#signOutButton").addEventListener("click", () => {
+      localStorage.removeItem("campus_supabase_session");
+      appView.classList.add("hidden");
+      authView.classList.remove("hidden");
+      document.querySelector("#password").value = "";
+    });
+
+    document.querySelectorAll("[data-section]").forEach(button => button.addEventListener("click", () => {
+      const section = button.dataset.section;
+      document.querySelectorAll(".nav button").forEach(item => item.classList.toggle("active", item === button));
+      document.querySelector("#sectionName").textContent = section;
+      document.querySelector("#pageTitle").textContent = section === "Overview" ? "Dashboard" : section;
+      showToast(`${section} selected`);
+    }));
+
+    document.querySelector("#scheduleButton").addEventListener("click", () => showToast("Opening your school schedule"));
+
+    document.querySelector("#search").addEventListener("input", event => {
+      const query = event.target.value.toLowerCase().trim();
+      document.querySelectorAll(".notice").forEach(item => { item.hidden = Boolean(query) && !item.textContent.toLowerCase().includes(query); });
+    });
+
+    getSession().then(session => { if (session) showApp(session); });
+  </script>
+</body>
 </html>
